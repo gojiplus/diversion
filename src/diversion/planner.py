@@ -140,7 +140,7 @@ def plan_walk(api_key: str, request: WalkRequest) -> WalkPlan:
             if not options:
                 plan.failed_candidates += 1
             routes.extend(options)
-        except (requests.RequestException, ValueError, KeyError, TypeError):
+        except requests.RequestException, ValueError, KeyError, TypeError:
             plan.failed_candidates += 1
     seen: set[tuple[str, tuple[str, ...]]] = set()
     for route in routes:

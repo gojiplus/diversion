@@ -1,11 +1,12 @@
 """Compute walking routes through actual Google Places waypoints."""
 
 import math
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import requests
 
-from diversion.models import Place, Route
+if TYPE_CHECKING:
+    from diversion.models import Place, Route
 
 
 def compute_routes(

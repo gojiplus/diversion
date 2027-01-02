@@ -2,10 +2,12 @@
 
 import itertools
 import math
+from typing import TYPE_CHECKING
 
 import polyline
 
-from diversion.models import Point
+if TYPE_CHECKING:
+    from diversion.models import Point
 
 
 def distance_meters(first: Point, second: Point) -> float:

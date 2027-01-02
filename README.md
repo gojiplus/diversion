@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/gojiplus/diversion/actions/workflows/ci.yml/badge.svg)](https://github.com/gojiplus/diversion/actions/workflows/ci.yml)
 [![Docs](https://github.com/gojiplus/diversion/actions/workflows/docs.yml/badge.svg)](https://github.com/gojiplus/diversion/actions/workflows/docs.yml)
-[![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/python-3.14%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/gojiplus/diversion/blob/main/LICENSE)
 
 Plan a city walk around sights, museums, gardens and food, with an explicit
@@ -37,7 +37,7 @@ Sources: [Paris Je T’aime](https://parisjetaime.com/eng/article/village-paris-
 ## Run locally
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and use
-Python 3.12 or newer:
+Python 3.14 or newer:
 
 ```bash
 uv sync --frozen
@@ -143,14 +143,14 @@ Sphinx includes this README so setup instructions have one source.
 
 ## Deploy to Streamlit Community Cloud
 
-Choose this repository, `main`, and `app.py`, and select Python 3.12 or newer.
+Choose this repository, `main`, and `app.py`, and select Python 3.14 or newer.
 Community Cloud [recognizes `uv.lock`](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies)
 and installs the project and dependencies. The old `requirements.txt` is removed.
 Users can supply keys through the sidebar; deployment does not require shared keys.
-An existing deployment using Python 3.11 must change its Python version before
+An existing deployment using Python 3.14 must change its Python version before
 running this revision.
 
-GitHub CI checks Python 3.12 and 3.14 and tests an installed wheel. The docs workflow
+GitHub CI checks Python 3.14 and 3.15 and tests an installed wheel. The docs workflow
 builds on pull requests and deploys on pushes to `main`; configure GitHub Pages
 with **GitHub Actions** as its source to enable deployment.
 
