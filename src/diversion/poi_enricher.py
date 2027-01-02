@@ -157,7 +157,7 @@ def find_places(
                     },
                 },
             )
-        except (requests.RequestException, ValueError, KeyError, TypeError):
+        except requests.RequestException, ValueError, KeyError, TypeError:
             return None
 
     unique: dict[str, Place] = {}

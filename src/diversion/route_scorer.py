@@ -1,11 +1,14 @@
 """Rank actual itineraries deterministically; optionally explain one with AI."""
 
 import json
+from typing import TYPE_CHECKING
 
 from openai import OpenAI, OpenAIError
 
-from diversion.models import Place, Preferences, Route
 from diversion.poi_enricher import CATEGORY_TYPES
+
+if TYPE_CHECKING:
+    from diversion.models import Place, Preferences, Route
 
 
 def place_value(place: Place, preferences: Preferences) -> float:
@@ -100,5 +103,5 @@ def explain_route(route: Route, client: OpenAI) -> str | None:
             temperature=0.3,
         )
         return (response.choices[0].message.content or "").strip() or None
-    except (OpenAIError, IndexError):
+    except OpenAIError, IndexError:
         return None

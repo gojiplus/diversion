@@ -251,7 +251,7 @@ def main() -> None:
             try:
                 with st.spinner("Checking walks and stop detours…"):
                     st.session_state["walk_plan"] = plan_walk(google_key, request)
-            except (requests.RequestException, ValueError, KeyError, TypeError):
+            except requests.RequestException, ValueError, KeyError, TypeError:
                 st.error(
                     "Could not plan this walk. Check the endpoints, stop names, "
                     "time limits, and Google API access. Use Return to start when "

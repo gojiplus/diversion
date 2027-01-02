@@ -1,10 +1,13 @@
+from typing import TYPE_CHECKING
 from unittest.mock import Mock
 
 import pytest
 import requests
 
-from diversion.models import Place
 from diversion.route_finder import compute_routes
+
+if TYPE_CHECKING:
+    from diversion.models import Place
 
 
 def test_routes_use_walk_waypoints_and_fractional_seconds(monkeypatch, place: Place):

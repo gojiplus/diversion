@@ -1,6 +1,6 @@
 """Offline fixtures shared by the routing and UI tests."""
 
-from collections.abc import Iterator
+from typing import TYPE_CHECKING
 from unittest.mock import Mock
 
 import polyline
@@ -8,7 +8,10 @@ import pytest
 import requests
 from openai import OpenAI
 
-from diversion.models import Place, Route
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+
+    from diversion.models import Place, Route
 
 
 @pytest.fixture(autouse=True)

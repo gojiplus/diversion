@@ -1,5 +1,5 @@
 UV ?= uv
-PYTHON_IMAGE ?= python:3.12-slim
+PYTHON_IMAGE ?= python:3.14-slim
 
 .PHONY: sync lint test docs build test-wheel ci conformance ci-docker
 

@@ -1,13 +1,15 @@
 """Display Google route geometry on Google Maps and build portable itineraries."""
 
 from importlib.resources import files
+from typing import TYPE_CHECKING
 from urllib.parse import urlencode
 
 import polyline
 import streamlit as st
 from streamlit.components.v2 import component
 
-from diversion.models import Route, WalkRequest
+if TYPE_CHECKING:
+    from diversion.models import Route, WalkRequest
 
 
 def directions_url(

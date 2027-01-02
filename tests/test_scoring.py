@@ -1,11 +1,14 @@
 from copy import deepcopy
+from typing import TYPE_CHECKING
 from unittest.mock import Mock
 
 import pytest
 from openai import OpenAIError
 
-from diversion.models import Route
 from diversion.route_scorer import explain_route, place_value, rank_routes
+
+if TYPE_CHECKING:
+    from diversion.models import Route
 
 
 def test_ranking_prefers_actual_stops_and_penalizes_detours(route: Route, place):
